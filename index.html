@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Herbal Fina | Science-Backed Ayurvedic & Nutraceutical Wellness</title>
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #d4a373;
+      --bg: #faf9f6;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #e4e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .brand { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.5px; }
+    .brand span { color: var(--accent); }
+    .cart-btn {
+      background: var(--accent);
+      color: #1b4332;
+      border: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+      color: #fff;
+      padding: 3rem 1.25rem;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .hero h1 { font-size: 1.9rem; margin-bottom: 0.75rem; line-height: 1.25; }
+    .hero p { max-width: 600px; margin: 0 auto 1.5rem; color: #e2e8f0; font-size: 0.98rem; }
+    .hero-cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #1b4332;
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .trust-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      background: #fff;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem; }
+    .section-title { text-align: center; margin-bottom: 1.75rem; }
+    .section-title h2 { font-size: 1.6rem; color: var(--primary); }
+    .section-title p { color: var(--muted); font-size: 0.92rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .tag {
+      display: inline-block;
+      background: #e8f3ee;
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.4rem; color: var(--primary); }
+    .ingredients {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 0.6rem;
+      border-radius: 6px;
+      margin: 0.6rem 0;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+    .price { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .mrp { font-size: 0.88rem; color: #9aa5b1; text-decoration: line-through; }
+    .off { font-size: 0.78rem; color: #15803d; font-weight: 700; }
+    .add-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.7rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .add-btn:hover { background: var(--primary-light); }
+    .about-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .about-box h3 { color: var(--primary); margin-bottom: 0.5rem; }
+    .about-box p { font-size: 0.92rem; color: var(--muted); margin-bottom: 0.6rem; }
+    footer {
+      background: #102a1e;
+      color: #cbd5e1;
+      padding: 2rem 1.25rem;
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    footer strong { color: #fff; }
+    /* Cart Drawer */
+    .drawer {
+      position: fixed;
+      top: 0; right: -100%;
+      width: 100%; max-width: 380px;
+      height: 100%;
+      background: #fff;
+      box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+      z-index: 200;
+      transition: right 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem;
+    }
+    .drawer.open { right: 0; }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+    .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 1rem 0; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .qty-controls button {
+      padding: 0.15rem 0.5rem;
+      margin: 0 0.25rem;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      cursor: pointer;
+    }
+    .checkout-box { border-top: 1px solid var(--border); padding-top: 0.9rem; }
+    .checkout-btn {
+      width: 100%;
+      background: #15803d;
+      color: #fff;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 0.6rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">HERBAL<span>FINA</span></div>
+    <button class="cart-btn" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <div class="badge">AYUSH Certified • DPIIT Startup India Recognized</div>
+    <h1>Botanical Formulations Backed by Transparent Science</h1>
+    <p>Targeted Ayurvedic &amp; nutraceutical wellness kits crafted with standardized botanical extracts for daily metabolic, liver, hair, and skin health.</p>
+    <a href="#products" class="hero-cta">Explore Wellness Kits</a>
+  </section>
+
+  <div class="trust-bar">
+    <div>100% Botanical Actives</div>
+    <div>Transparent Ingredient Labels</div>
+    <div>AYUSH Compliant</div>
+    <div>Pan-India Delivery</div>
+  </div>
+
+  <main class="container" id="products">
+    <div class="section-title">
+      <h2>Signature Wellness Kits</h2>
+      <p>Complete combo regimens formulated for consistent daily support</p>
+    </div>
+
+    <div class="grid" id="product-grid"></div>
+
+    <div class="about-box">
+      <h3>About Herbal Fina Pvt Ltd</h3>
+      <p>Herbal Fina Pvt Ltd is a Lucknow-based Ayurvedic and nutraceutical wellness company committed to honest formulations. Every pack clearly lists botanical and scientific ingredient names so you know exactly what goes into your daily routine.</p>
+      <p><strong>Registered Office:</strong> D-18, Mahanagar Extension, Lucknow, Uttar Pradesh • <strong>Website:</strong> theherbalfina.com</p>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Herbal Fina Pvt Ltd</strong> | Ayurvedic &amp; Nutraceutical Wellness</p>
+    <p style="margin-top:0.4rem;">Disclaimer: These products are dietary/Ayurvedic supplements and are not intended to diagnose, treat, cure, or prevent any disease.</p>
+    <p style="margin-top:0.6rem;">© 2026 Herbal Fina Pvt Ltd. All rights reserved.</p>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" onclick="toggleCart()">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="checkout-box">
+      <div style="display:flex;justify-content:space-between;font-weight:700;">
+        <span>Total Payable:</span>
+        <span>₹<span id="cart-total">0</span></span>
+      </div>
+      <button class="checkout-btn" onclick="placeOrder()">Order via WhatsApp / Direct</button>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        tag: "Metabolic & Liver Care",
+        name: "Liver Detox Wellness Kit",
+        desc: "Dual-action herbal support for healthy liver enzymes, digestion, and toxin clearance.",
+        ingredients: "Picrorhiza kurroa (Kutki), Silybum marianum (Milk Thistle), Boerhavia diffusa (Punarnava), Cichorium intybus (Kasni)",
+        price: 899,
+        mrp: 1499
+      },
+      {
+        id: 2,
+        tag: "Glycemic Balance",
+        name: "Diabetic Care Combo Kit",
+        desc: "Plant-based metabolic regimen to support healthy glucose metabolism and daily
